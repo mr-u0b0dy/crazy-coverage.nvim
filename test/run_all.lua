@@ -278,6 +278,26 @@ test("Sign-column coverage default stays false across config merges", function()
   assert(ok, err)
 end)
 
+test("Config round-trip does not warn about internal sign highlight keys", function()
+  local config = require('crazy-coverage.config')
+  local previous_config = config.get_config()
+  local original_notify = vim.notify
+  local warnings = {}
+  local ok, err = pcall(function()
+    config.setup_highlights()
+    vim.notify = function(msg, level)
+      if level == vim.log.levels.WARN then
+        warnings[#warnings + 1] = msg
+      end
+    end
+    config.set_config(config.get_config())
+  end)
+  vim.notify = original_notify
+  assert(ok, err)
+  config.set_config(previous_config)
+  assert(#warnings == 0, table.concat(warnings, "; "))
+end)
+
 -- 6. Actual File Parsing (if fixtures exist)
 print("\n[File Parsing]")
 test("Parse LCOV fixture", function()
