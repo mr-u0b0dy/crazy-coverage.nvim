@@ -562,6 +562,11 @@ function M.set_config(user_config)
     covered_hl = true,
     uncovered_hl = true,
     partial_hl = true,
+    -- Internal highlight groups derived in set_highlight(); get_config()/set_config()
+    -- round-trips include them, so they must be accepted without warnings.
+    covered_sign_hl = true,
+    uncovered_sign_hl = true,
+    partial_sign_hl = true,
     auto_adapt_colors = true,
     colors = true,
     hit_count = true,
